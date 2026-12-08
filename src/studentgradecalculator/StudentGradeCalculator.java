@@ -5,10 +5,11 @@ public class StudentGradeCalculator {
     public static void main(String[] args) {
         String grade;
         String status;
+        String message;
         
         // Updated version 
         Scanner sc = new Scanner(System.in);
-        System.out.println("Welcome to Student Grade Calculator !v2.0!");
+        System.out.println("Welcome to Student Grade Calculator !");
         
         System.out.println("Enter Student Name : ");
         String name = sc.nextLine();
@@ -32,15 +33,21 @@ public class StudentGradeCalculator {
         
         if(finalMarks >= 85){
             grade = "A";
+            message = "Excellent Performance!";
         }else if(finalMarks >= 70){
             grade = "B";
+            message = "Very Good Performance!!";
         }else if(finalMarks >= 55){
             grade = "C";
+            message = "Good Performance!";
         }else if(finalMarks >= 40){
             grade ="D";
+            message = "Need Improvement!";
         }else{
             grade = "F";
+            message = "Failed! Better Luck Next Time!";
         }
+        
         
         System.out.println("\nStudent Details\n---------------------------");
         System.out.println("Name : " + name);
@@ -49,6 +56,9 @@ public class StudentGradeCalculator {
         System.out.printf("Final Marks : %.2f%n", finalMarks);
         System.out.println("Grade : " + grade);
         System.out.println("Status : " + status);
+        System.out.println("Performance : " + message);
+        
+        sc.close();
     }
     }
     
