@@ -2,64 +2,269 @@ package studentgradecalculator;
 
 import java.util.Scanner;
 public class StudentGradeCalculator {
+    
+    // Method to display welcome message
+        public static void greet() {
+            System.out.println("Welcome to Student Grade Calculator!");
+        }
+        
+     //Method to calculate final marks
+        public static double calculateFinalMarks(double assignment, double exam){
+            return(assignment * 0.4) + (exam * 0.6);
+        }
+        
+     //Method to calculate grade
+        public static String calculateGrade(double finalMarks){
+            if(finalMarks >= 85){
+                return  "A";
+            }else if(finalMarks >= 70){
+                return "B";
+            }else if(finalMarks >= 55){
+                return "C";
+            }else if(finalMarks >= 40){
+                return "D";
+            }else{
+                return "F";
+            }
+        }
+        
+        //method to calculate student status
+        public static String calculateStatus(double finalMarks){
+            if(finalMarks >= 40){
+                return "PASS";
+            }else{
+                return "FAIL";
+            }
+        }
+        
+        //Method to performance message
+        public static String getPerformanceMessage(String grade){
+            if(grade.equals("A")){
+                return "Excellent Performance!";
+            }else if(grade.equals("B")) {
+                return "Very Good Performance!";
+            }else if (grade.equals("C")) {
+                return "Good Performance!";
+            }else if (grade.equals("D")) {
+                return "Need Improvement!";
+            }else {
+                return "Failed! Better Luck Next Time!";
+            }
+        }
+        
+        //Method to display
+        public static void displayStudentDetails(String name, double assignment, double exam, double finalMarks, String grade, String status, String message){
+            System.out.println("\nStudent Details\n---------------------------");
+            System.out.println("Name : " + name);
+            System.out.println("Assignment Marks : " + assignment);
+            System.out.println("Examination Marks : " + exam);
+            System.out.printf("Final Marks : %.2f%n", finalMarks);
+            System.out.println("Grade : " + grade);
+            System.out.println("Status : " + status);
+            System.out.println("Performance : " + message + "\n");
+        }
+        
+        
     public static void main(String[] args) {
+        
+        // Variables to store student results
         String grade;
         String status;
         String message;
+        double assignment;
+        double exam;
         
-        // Updated version 
+        // Variables for class performance summary
+        int passCount = 0;
+        int failCount = 0;
+        int validStudents = 0;
+        
+        double totalMarks = 0;
+        double average = 0;
+        double highestMark = 0;
+        int savedCount = 0;
+       
+        // Create Scanner object to get user input
         Scanner sc = new Scanner(System.in);
-        System.out.println("Welcome to Student Grade Calculator !");
         
+        greet();
+        
+        // Get the total number of students
+        System.out.println("How many students ?");
+        int count = sc.nextInt();
+        sc.nextLine();
+        
+        // Validate the number of students
+        if (count <= 0) {
+            System.out.println("Invalid number of students!");
+            sc.close();
+            return;
+        }
+        
+        // Create arrays to store student results
+        String[] studentNames = new String[count];
+        double[] finalMarksArray = new double[count];
+        String[] grades = new String[count];
+        String[] statuses = new String[count];
+
+        //Repeat the process for each student
+        for(int i =1; i <= count; i++){
+            System.out.println("STUDENT : " + i);
+        
+        // Get student name    
         System.out.println("Enter Student Name : ");
         String name = sc.nextLine();
         
+        // Get assignment marks and validate input type
         System.out.println("Enter Assignment Marks : ");
-        double assignment = sc.nextDouble();
         
+        if(sc.hasNextDouble() ){
+            assignment = sc.nextDouble();
+        }else{
+            System.out.println("Invalid Assignment Marks input! Please enter a number.");
+            sc.close();
+            return;
+        }
+        
+        // Get examination marks and validate input type
         System.out.println("Enter Examination Marks : ");
-        double exam = sc.nextDouble();
         
+        if(sc.hasNextDouble() ){
+            exam = sc.nextDouble();
+            sc.nextLine();
+        }else{
+            System.out.println("Invalid Examination Marks input! Please enter a number.");
+            sc.close();
+            return;
+        }
+        
+        // Check whether both marks are between 0 and 100
         if(assignment < 0 || assignment > 100 || exam < 0 || exam > 100){
             System.out.println("Invalid Marks! Enter Marks between 0 and 100.");
         }else{
-            double finalMarks = (assignment * 0.4) + (exam * 0.6);
+            // Calculate final marks using 40% assignment and 60% examination
+            double finalMarks = calculateFinalMarks(assignment, exam);
+            
+            // Count students with valid marks
+            validStudents++;
+            
+            // Add final marks to the class total
+            totalMarks += finalMarks;
+            
+            // Find the highest final mark
+            if(finalMarks > highestMark){
+                highestMark = finalMarks;
+            }       
           
-        if(finalMarks >= 40){
-            status = "PASS";
-        }else{
-            status = "FAIL";
+             // Determine PASS or FAIL status
+            status = calculateStatus(finalMarks);
+            if(status.equals("PASS")){
+                passCount++;
+            }else{
+                failCount++;
+            }
+        
+            // Determine grade and performance message
+            grade = calculateGrade(finalMarks);
+            message = getPerformanceMessage(grade);
+            
+            //Store student details in array
+            studentNames[savedCount] = name;
+            finalMarksArray[savedCount] = finalMarks;
+            grades[savedCount] = grade;
+            statuses[savedCount] = status;
+            
+            savedCount++;
+        
+            // Display individual student results
+            displayStudentDetails(name, assignment, exam, finalMarks, grade, status, message);
+        
+        }
+       }
+            // Calculate class average using valid student records only
+            if (validStudents > 0) {
+                average = totalMarks / validStudents;
+            }
+
+            // Display overall class performance summary
+            System.out.println("\n========== CLASS SUMMARY ==========");
+            System.out.println("Total Students: " + count);
+            System.out.println("Valid Students: " + validStudents);
+            System.out.println("Passed Students: " + passCount);
+            System.out.println("Failed Students: " + failCount);
+
+            if (validStudents > 0) {
+                System.out.printf("Class Average: %.2f%n", average);
+                System.out.printf("Highest Final Mark: %.2f%n", highestMark);
+            } else {
+                System.out.println("No valid student results available.");
+            }
+            
+            // Search for a student
+            System.out.println("\n========== STUDENT SEARCH ==========");
+            System.out.print("Enter student name to search: ");
+            String searchName = sc.nextLine();
+            
+            // Search student details in the arrays
+            boolean found = false;
+
+            for (int i = 0; i < savedCount; i++) {
+                if (studentNames[i].equalsIgnoreCase(searchName)) {
+                    System.out.println("\nStudent Found!");
+                    System.out.println("---------------------------");
+                    System.out.println("Name: " + studentNames[i]);
+                    System.out.printf("Final Marks: %.2f%n", finalMarksArray[i]);
+                    System.out.println("Grade: " + grades[i]);
+                    System.out.println("Status: " + statuses[i]);
+                
+                    found = true;
+                    break;
+                }
+            }
+
+        // Display message if student is not found
+        if (!found) {
+            System.out.println("Student not found!");
         }
         
-        if(finalMarks >= 85){
-            grade = "A";
-            message = "Excellent Performance!";
-        }else if(finalMarks >= 70){
-            grade = "B";
-            message = "Very Good Performance!!";
-        }else if(finalMarks >= 55){
-            grade = "C";
-            message = "Good Performance!";
-        }else if(finalMarks >= 40){
-            grade ="D";
-            message = "Need Improvement!";
-        }else{
-            grade = "F";
-            message = "Failed! Better Luck Next Time!";
+        // Sort students by final marks (descending order)
+        for(int i =0; i < savedCount-1; i++){
+            for(int j = 0; j < savedCount-i-1; j++){
+                if(finalMarksArray[j] < finalMarksArray[j + 1]){
+                    
+                    // Swap student names
+                    String tempName = studentNames[j];
+                    studentNames[j] = studentNames[j + 1];
+                    studentNames[j + 1] = tempName;
+
+                    // Swap grades
+                    String tempGrade = grades[j];
+                    grades[j] = grades[j + 1];
+                    grades[j + 1] = tempGrade;
+
+                    // Swap statuses
+                    String tempStatus = statuses[j];
+                    statuses[j] = statuses[j + 1];
+                    statuses[j + 1] = tempStatus;
+                    
+                    //swap final marks
+                    double tempMark = finalMarksArray[j];
+                    finalMarksArray[j] = finalMarksArray[j + 1];
+                    finalMarksArray[j + 1] = tempMark;
+                }
+            }
+        }
+        // Display students in descending order
+        System.out.println("\n========== SORTED STUDENT RESULTS ==========");
+
+        for (int i = 0; i < savedCount; i++) {
+            System.out.println("\nStudent: " + studentNames[i]);
+            System.out.printf("Final Marks: %.2f%n", finalMarksArray[i]);
+            System.out.println("Grade: " + grades[i]);
+            System.out.println("Status: " + statuses[i]);
         }
         
-        
-        System.out.println("\nStudent Details\n---------------------------");
-        System.out.println("Name : " + name);
-        System.out.println("Assignment Marks : " + assignment);
-        System.out.println("Examination Marks : " + exam);
-        System.out.printf("Final Marks : %.2f%n", finalMarks);
-        System.out.println("Grade : " + grade);
-        System.out.println("Status : " + status);
-        System.out.println("Performance : " + message);
-        
-        sc.close();
-    }
-    }
-    
+            // Close Scanner
+            sc.close();
+        }
 }
