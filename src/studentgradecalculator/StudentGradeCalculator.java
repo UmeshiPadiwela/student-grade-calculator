@@ -64,6 +64,51 @@ public class StudentGradeCalculator {
             System.out.println("Performance : " + message + "\n");
         }
         
+        //Method to search for a student
+        public static int searchStudent(String[] studentNames, int savedCount, String searchName){
+            for(int i=0; i<savedCount; i++){
+                if(studentNames[i].equalsIgnoreCase(searchName)){
+                    return i;
+                }
+            }
+            return -1;
+        }
+        
+        // Method to sort students by final marks
+    public static void sortStudents(
+        String[] studentNames,
+        double[] finalMarksArray,
+        String[] grades,
+        String[] statuses,
+        int savedCount) {
+
+    for (int i = 0; i < savedCount - 1; i++) {
+        for (int j = 0; j < savedCount - i - 1; j++) {
+
+            if (finalMarksArray[j] < finalMarksArray[j + 1]) {
+
+                double tempMark = finalMarksArray[j];
+                finalMarksArray[j] = finalMarksArray[j + 1];
+                finalMarksArray[j + 1] = tempMark;
+
+                String tempName = studentNames[j];
+                studentNames[j] = studentNames[j + 1];
+                studentNames[j + 1] = tempName;
+
+                String tempGrade = grades[j];
+                grades[j] = grades[j + 1];
+                grades[j + 1] = tempGrade;
+
+                String tempStatus = statuses[j];
+                statuses[j] = statuses[j + 1];
+                statuses[j + 1] = tempStatus;
+            }
+        }
+    }
+}
+        
+        
+        
         
     public static void main(String[] args) {
         
@@ -206,54 +251,23 @@ public class StudentGradeCalculator {
             String searchName = sc.nextLine();
             
             // Search student details in the arrays
-            boolean found = false;
+            int searchIndex = searchStudent(studentNames, savedCount, searchName);
 
-            for (int i = 0; i < savedCount; i++) {
-                if (studentNames[i].equalsIgnoreCase(searchName)) {
-                    System.out.println("\nStudent Found!");
-                    System.out.println("---------------------------");
-                    System.out.println("Name: " + studentNames[i]);
-                    System.out.printf("Final Marks: %.2f%n", finalMarksArray[i]);
-                    System.out.println("Grade: " + grades[i]);
-                    System.out.println("Status: " + statuses[i]);
-                
-                    found = true;
-                    break;
-                }
+            if (searchIndex != -1) {
+                System.out.println("\nStudent Found!");
+                System.out.println("---------------------------");
+                System.out.println("Name: " + studentNames[searchIndex]);
+                System.out.printf("Final Marks: %.2f%n", finalMarksArray[searchIndex]);
+                System.out.println("Grade: " + grades[searchIndex]);
+                System.out.println("Status: " + statuses[searchIndex]);
+                System.out.println("Performance: " + getPerformanceMessage(grades[searchIndex]));
+            } else {
+                System.out.println("Student not found!");
             }
-
-        // Display message if student is not found
-        if (!found) {
-            System.out.println("Student not found!");
-        }
         
         // Sort students by final marks (descending order)
-        for(int i =0; i < savedCount-1; i++){
-            for(int j = 0; j < savedCount-i-1; j++){
-                if(finalMarksArray[j] < finalMarksArray[j + 1]){
-                    
-                    // Swap student names
-                    String tempName = studentNames[j];
-                    studentNames[j] = studentNames[j + 1];
-                    studentNames[j + 1] = tempName;
-
-                    // Swap grades
-                    String tempGrade = grades[j];
-                    grades[j] = grades[j + 1];
-                    grades[j + 1] = tempGrade;
-
-                    // Swap statuses
-                    String tempStatus = statuses[j];
-                    statuses[j] = statuses[j + 1];
-                    statuses[j + 1] = tempStatus;
-                    
-                    //swap final marks
-                    double tempMark = finalMarksArray[j];
-                    finalMarksArray[j] = finalMarksArray[j + 1];
-                    finalMarksArray[j + 1] = tempMark;
-                }
-            }
-        }
+        sortStudents(studentNames, finalMarksArray, grades, statuses, savedCount);
+        
         // Display students in descending order
         System.out.println("\n========== SORTED STUDENT RESULTS ==========");
 
